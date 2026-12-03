@@ -1,0 +1,1 @@
+{ "name": "skill-panel", "version": "0.1.0", "description": "側邊面板：把 skill／斜線指令分類列出，說明與分類可編輯並保存", "types": "./types/index.d.ts" }

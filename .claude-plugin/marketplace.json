@@ -1,0 +1,5 @@
+{
+  "name": "claude-skill-workflow",
+  "owner": { "name": "shih0719" },
+  "plugins": [{ "name": "skill-panel", "source": "./" }]
+}
