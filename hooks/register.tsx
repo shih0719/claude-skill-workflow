@@ -200,29 +200,9 @@ export const register: Register = on => {
       description: '開啟 Skill 工作流面板；可接工作流名稱直接打開它',
       argumentHint: '[工作流名稱]',
     })
-    await $.command.register({
-      name: 'skill-panel-check',
-      description: '檢查 skill-panel 看得到哪些指令',
-      argumentHint: '[名稱片段]',
-      isHidden: true,
-    })
     void $.ui.open({ id: PANE, title: TITLE })
 
     return next(e)
-  })
-
-  on('command.run', { command: 'skill-panel-check' }, async ($, e) => {
-    const all = await $.command.list()
-    const q = e.args.trim().toLowerCase()
-    const hits = all.filter(c => !q || c.name.toLowerCase().includes(q))
-    const bySource: Record<string, number> = {}
-    for (const c of all) bySource[c.source] = (bySource[c.source] ?? 0) + 1
-    return {
-      text: [
-        `command.list 共 ${all.length} 個：${JSON.stringify(bySource)}`,
-        `符合「${q}」：${hits.map(c => `${c.name}(${c.source})`).join(', ') || '無'}`,
-      ].join('\n'),
-    }
   })
 
   on('command.run', { command: 'skill-panel' }, async ($, e) => {
